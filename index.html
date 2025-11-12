@@ -14,7 +14,14 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Segoe UI', sans-serif;
             line-height: 1.6;
-            transition: all 0.3s ease;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        
+        body * {
+            transition: background-color 0.4s ease, 
+                        color 0.4s ease, 
+                        border-color 0.4s ease,
+                        background 0.4s ease !important;
         }
         
         /* 라이트 모드 (구직자) */
@@ -98,7 +105,6 @@
             border: 1px solid;
             border-radius: 8px;
             cursor: pointer;
-            transition: all 0.2s;
             background: transparent;
         }
         
@@ -214,7 +220,6 @@
             border-radius: 12px;
             border: 1px solid;
             text-align: center;
-            transition: all 0.2s;
         }
         
         body.light-mode .stat-card {
@@ -347,7 +352,6 @@
             border-radius: 12px;
             border: 1px solid;
             position: relative;
-            transition: all 0.2s;
         }
         
         body.light-mode .step-card {
@@ -517,7 +521,6 @@
             border: 1px solid;
             border-radius: 8px;
             font-size: 0.9rem;
-            transition: all 0.2s;
         }
         
         body.light-mode .form-group input,
@@ -608,10 +611,10 @@
                 <button class="mode-btn" id="btn-recruiter">구인자</button>
             </div>
             <h1 id="hero-title">AI 역량이<br>연봉이 되는 시대</h1>
-            <p class="subtitle" id="hero-subtitle">당신의 AI 실력을 객관적으로 증명하세요</p>
-            <p class="description" id="hero-description">ChatGPT, Claude 사용 내역 분석으로 검증된 AI 역량 인증</p>
+            <p class="subtitle" id="hero-subtitle">AI 실력을 증명하고, 당신을 원하는 기업과 매칭됩니다</p>
+            <p class="description" id="hero-description">ChatGPT, Claude 활용 내역으로 AI 역량 인증, 검증된 실력으로 기업과 연결</p>
             <div class="cta-buttons">
-                <button class="btn btn-primary" id="cta-button">지금 시작하기</button>
+                <button class="btn btn-primary" id="cta-button">기업 매칭 신청하기</button>
             </div>
         </div>
     </section>
@@ -654,7 +657,7 @@
                 <ul class="problem-list" id="problem-list">
                     <li>AI 역량을 증명할 방법이 없음</li>
                     <li>실력에 비해 저평가된 대우</li>
-                    <li>AI 활용 능력이 연봉에 반영 안 됨</li>
+                    <li>내 AI 활용 능력을 인정해줄 회사를 찾기 어려움</li>
                     <li>자신의 차별화된 역량 어필 어려움</li>
                 </ul>
             </div>
@@ -666,7 +669,7 @@
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">ZERO100의 솔루션</h2>
-                <p class="section-subtitle">생성형 AI 대화 분석 · 토큰 사용량 · 과제 수행 결과를 종합하여 AI 역량을 객관적으로 평가합니다</p>
+                <p class="section-subtitle">AI 역량 인증 후 당신을 필요로 하는 기업과 자동 매칭</p>
             </div>
             <div class="solution-steps">
                 <div class="step-card">
@@ -686,13 +689,13 @@
                 </div>
                 <div class="step-card">
                     <div class="step-number">4</div>
-                    <h4>자기 기술</h4>
-                    <p>구직자가 직접 작성한 AI 활용 사례를 분석에 반영합니다</p>
+                    <h4>과제 평가</h4>
+                    <p>실제 과제 수행 과정에서의 AI 활용 능력을 종합 평가합니다</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">5</div>
-                    <h4>과제 평가</h4>
-                    <p>실제 과제 수행 과정에서의 AI 활용 능력을 종합 평가합니다</p>
+                    <h4>기업 매칭</h4>
+                    <p>검증된 AI 역량을 바탕으로 당신을 필요로 하는 기업과 연결합니다</p>
                 </div>
             </div>
         </div>
@@ -711,9 +714,9 @@
                 </div>
                 <ul class="benefit-list" id="benefit-list">
                     <li>AI 역량 객관적 증명</li>
+                    <li>역량을 인정해주는 기업과 매칭</li>
                     <li>역량에 맞는 높은 연봉 제안</li>
                     <li>차별화된 경쟁력 확보</li>
-                    <li>실력을 인정받는 취업</li>
                     <li>커리어 가치 상승</li>
                 </ul>
             </div>
@@ -723,7 +726,7 @@
     <!-- CTA Section -->
     <section class="section">
         <div class="container" style="text-align: center;">
-            <h2 class="section-title" id="cta-title">능력 있는 구직자가 충분한 대우를 받고<br>필요한 회사에 입사할 수 있도록</h2>
+            <h2 class="section-title" id="cta-title">AI 역량을 증명하고<br>당신을 원하는 기업을 만나세요</h2>
             
             <div class="form-container">
                 <h3>사전 신청하기</h3>
@@ -762,16 +765,16 @@
         const content = {
             jobseeker: {
                 heroTitle: 'AI 역량이<br>연봉이 되는 시대',
-                heroSubtitle: '당신의 AI 실력을 객관적으로 증명하세요',
-                heroDescription: 'ChatGPT, Claude 사용 내역 분석으로 검증된 AI 역량 인증',
-                ctaButton: '지금 시작하기',
+                heroSubtitle: 'AI 실력을 증명하고, 당신을 원하는 기업과 매칭됩니다',
+                heroDescription: 'ChatGPT, Claude 활용 내역으로 AI 역량 인증, 검증된 실력으로 기업과 연결',
+                ctaButton: '기업 매칭 신청하기',
                 problemTitle: '하지만 현실은...',
                 problemEmoji: '💼',
                 problemSubtitle: '구직자의 고민',
                 problemList: [
                     'AI 역량을 증명할 방법이 없음',
                     '실력에 비해 저평가된 대우',
-                    'AI 활용 능력이 연봉에 반영 안 됨',
+                    '내 AI 활용 능력을 인정해줄 회사를 찾기 어려움',
                     '자신의 차별화된 역량 어필 어려움'
                 ],
                 benefitsTitle: 'ZERO100과 함께하면',
@@ -779,15 +782,15 @@
                 benefitSubtitle: '구직자',
                 benefitList: [
                     'AI 역량 객관적 증명',
+                    '역량을 인정해주는 기업과 매칭',
                     '역량에 맞는 높은 연봉 제안',
                     '차별화된 경쟁력 확보',
-                    '실력을 인정받는 취업',
                     '커리어 가치 상승'
                 ],
-                ctaTitle: '능력 있는 구직자가 충분한 대우를 받고<br>필요한 회사에 입사할 수 있도록'
+                ctaTitle: 'AI 역량을 증명하고<br>당신을 원하는 기업을 만나세요'
             },
             recruiter: {
-                heroTitle: 'AI 역량으로<br>검증된 인재를',
+                heroTitle: 'AI 역량이 검증된<br>인재를 찾아보세요',
                 heroSubtitle: '객관적인 데이터로 최고의 인재를 찾으세요',
                 heroDescription: '생성형 AI 활용 분석으로 검증된 실전형 인재 매칭',
                 ctaButton: '인재 찾기',
@@ -872,7 +875,7 @@
     try {
         // Supabase에 데이터 저장
         const { data, error } = await supabase
-            .from('waitlist')  // 테이블 이름 (Supabase에서 생성 필요)
+            .from('waitlist')
             .insert([
                 {
                     user_type: userType,
