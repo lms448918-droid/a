@@ -861,51 +861,42 @@
             document.getElementById('cta-title').innerHTML = c.ctaTitle;
         }
 
-        document.getElementById('waitlistForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const submitButton = this.querySelector('.btn-submit');
-            const originalText = submitButton.textContent;
-            
-            // 버튼 비활성화 및 로딩 표시
-            submitButton.disabled = true;
-            submitButton.textContent = '신청 중...';
-            
-            const userType = currentMode === 'jobseeker' ? '구직자' : '구인자';
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const company = document.getElementById('company').value || null;
-            
-            try {
-                // Supabase에 데이터 저장
-                const { data, error } = await supabase
-                    .from('waitlist')
-                    .insert([
-                        {
-                            user_type: userType,
-                            name: name,
-                            email: email,
-                            company: company
-                        }
-                    ]);
-                
-                if (error) throw error;
-                
-                // 성공 메시지
-                alert(`신청이 완료되었습니다!\n\n구분: ${userType}\n이름: ${name}\n이메일: ${email}\n\n서비스 출시 시 연락드리겠습니다.`);
-                
-                // 폼 초기화
-                this.reset();
-                
-            } catch (error) {
-                console.error('Error:', error);
-                alert('신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
-            } finally {
-                // 버튼 복구
-                submitButton.disabled = false;
-                submitButton.textContent = originalText;
-            }
-        });
+       document.getElementById('waitlistForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const userType = currentMode === 'jobseeker' ? '구직자' : '구인자';
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const company = document.getElementById('company').value;
+    
+    try {
+        // Supabase에 데이터 저장
+        const { data, error } = await supabase
+            .from('waitlist')  // 테이블 이름 (Supabase에서 생성 필요)
+            .insert([
+                {
+                    user_type: userType,
+                    name: name,
+                    email: email,
+                    company: company || null,
+                    created_at: new Date().toISOString()
+                }
+            ]);
+        
+        if (error) {
+            console.error('Supabase 에러:', error);
+            alert('신청 중 오류가 발생했습니다. 다시 시도해주세요.');
+            return;
+        }
+        
+        alert(`신청이 완료되었습니다!\n\n구분: ${userType}\n이름: ${name}\n이메일: ${email}\n\n서비스 출시 시 연락드리겠습니다.`);
+        this.reset();
+        
+    } catch (err) {
+        console.error('에러:', err);
+        alert('신청 중 오류가 발생했습니다. 다시 시도해주세요.');
+    }
+});
 
         document.getElementById('cta-button').addEventListener('click', () => {
             document.getElementById('waitlistForm').scrollIntoView({ behavior: 'smooth' });
